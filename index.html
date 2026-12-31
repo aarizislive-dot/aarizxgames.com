@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aariz Games</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://aarizxgames.com/">
+<meta name="description" content="Aariz Games makes games you play inside your camera: Snapchat Lenses, YouTube Shorts effects and 3D web games.">
+<meta property="og:title" content="Aariz Games, games you play inside your camera">
+<meta property="og:description" content="Snapchat Lenses, YouTube Shorts effects and 3D web games. Cut the lemon to start.">
+<meta property="og:image" content="https://aarizxgames.com/img/share.jpg">
+<meta property="og:url" content="https://aarizxgames.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="fonts/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aariz Siddiqui","alternateName":["Aariz","Aarizxviii","Aariz Games","Aariz X Games"],"jobTitle":"AR game developer","url":"https://aarizxgames.com/","sameAs":["https://www.snapchat.com/@aarizxviii","https://www.youtube.com/@aarizxgames","https://www.instagram.com/aarizgames"]}</script>
+</head>
+<body>
+
+<header class="bar">
+  <a class="logo" href="#top"><img src="img/aariz-games.webp" width="900" height="152" alt="Aariz Games"></a>
+  <nav aria-label="Main">
+    <a class="app" href="#snapchat"><img src="img/snapchat.svg" width="26" height="26" alt=""><span>Snapchat</span></a><a class="app" href="#youtube"><img src="img/youtube.svg" width="33" height="23" alt=""><span>YouTube</span></a><a href="#builds">Builds</a><a class="btn" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="pitch">
+    <h1>Aariz Games makes games you play inside your camera</h1>
+    <p>I’m Aariz, an AR game developer in Delhi. My games live on Snapchat as Lenses and on YouTube as Shorts effects. This one is Cut The Lemon. Swipe it, and don’t hit the flies.</p>
+    <p class="acts"><a class="btn" href="#contact">Work with me</a><a class="btn line" href="#snapchat">See the games</a></p>
+  </div>
+  <div class="hit" id="hit"></div>
+  <div class="hud" id="hud">
+    <output id="score" aria-live="polite">Swipe across the lemon</output>
+    <button id="again" type="button" hidden>Play again</button>
+  </div>
+</section>
+
+<main>
+<section class="snap" id="snapchat">
+  <div class="wrap">
+    <div class="lead">
+      <h2>1.3 billion plays on <span class="with"><img src="img/snapchat-ghost.svg" width="384" height="378" alt="">Snapchat</span></h2>
+      <p>My Lenses have reached 223 million Snapchatters and been shared 6 million times. In the last 28 days they were viewed 283.7 million times. Here are five of the biggest, each circle sized by its plays.</p>
+    </div>
+    <ul class="lineup" id="lineup"></ul>
+  </div>
+</section>
+
+<section class="watch">
+  <div class="wrap row">
+    <h2>What playing one looks like</h2>
+    <div class="arrows">
+      <button type="button" id="prev" aria-label="Previous games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+      <button type="button" id="next" aria-label="Next games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+    </div>
+  </div>
+  <ul class="reel" id="reel" tabindex="0" aria-label="Gameplay videos"></ul>
+</section>
+
+<section class="tube" id="youtube">
+  <div class="wrap">
+    <img class="banner" src="img/banner.webp" width="1920" height="317" alt="" loading="lazy">
+    <div class="channel">
+      <img class="dp" src="img/channel.webp" width="320" height="320" alt="Aariz Games channel picture" loading="lazy">
+      <div>
+        <h2>906 million views on <span class="with"><img src="img/youtube.svg" width="256" height="180" alt="">YouTube</span></h2>
+        <p class="stat"><b>@aarizxgames</b><span>258 effects</span></p>
+        <p>The first effect went live on 16 November 2026. Since then 38 of them have passed a million views each.</p>
+        <a class="sub" href="https://www.youtube.com/@aarizxgames?sub_confirmation=1" target="_blank" rel="noopener"><img src="img/youtube.svg" width="26" height="18" alt="">Subscribe</a>
+      </div>
+    </div>
+    <div class="made">
+      <p class="huge">1&nbsp;million videos</p>
+      <p>1,017,704 and counting, every one made by somebody playing one of my games on YouTube.</p>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Show effects by type"></div>
+    <ul class="grid" id="fx"></ul>
+    <button class="more" id="more" type="button">Show more</button>
+  </div>
+</section>
+
+<section class="builds" id="builds">
+  <div class="wrap duo">
+    <video class="trailer" id="trailer" src="v/bridge-rush.mp4" poster="v/bridge-rush.webp" muted loop playsinline preload="none" aria-label="Bridge Rush trailer"></video>
+    <div class="notes">
+      <article>
+        <h2>Bridge Rush</h2>
+        <p>A 3D web game that runs inside Snapchat. You start with one soldier, run through the gates to grow your squad, and hold the bridge against a crowd of zombies.</p>
+        <a class="open" href="https://www.snapchat.com/lens/37265e48f8ea490d83a2956d0ab54e87" target="_blank" rel="noopener"><img src="img/snapchat.svg" width="22" height="22" alt="">Open in Snapchat</a>
+      </article>
+      <article class="prize">
+        <h2>Won third place</h2>
+        <img src="img/meme-rewind.webp" width="720" height="720" alt="Meme Rewind 2026 Lens icon" loading="lazy">
+        <div>
+          <p class="won">Best Interactive Immersive Lens, Snap’s Toast to 2026 challenge</p>
+          <p>Meme Rewind 2026 is a first-person walk through a museum of the year’s memes, one frame for each month.</p>
+          <a class="open" href="https://www.snapchat.com/lens/945fa81bc6bf4c7caa667e7bc69b3d70" target="_blank" rel="noopener"><img src="img/snapchat.svg" width="22" height="22" alt="">Open in Snapchat</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <canvas id="pit" aria-hidden="true"></canvas>
+  <div class="wrap ask">
+    <div>
+      <h2>Want a game for your brand?</h2>
+      <p>Tell me what you sell and who should be playing. I build Snapchat Lens games, YouTube Shorts effects and 3D web games.</p>
+      <p class="mail"><a href="mailto:contact@aarizxgames.com">contact@aarizxgames.com</a><button type="button" id="copy">Copy email</button></p>
+    </div>
+    <div class="about">
+      <ul>
+        <li><a href="https://www.snapchat.com/@aarizxviii" target="_blank" rel="noopener"><img src="img/snapchat.svg" width="34" height="34" alt="">Snapchat</a></li>
+        <li><a href="https://www.youtube.com/@aarizxgames" target="_blank" rel="noopener"><img src="img/youtube.svg" width="34" height="24" alt="">YouTube</a></li>
+        <li><a href="https://www.instagram.com/aarizgames" target="_blank" rel="noopener"><img src="img/instagram.svg" width="34" height="34" alt="">Instagram</a></li>
+      </ul>
+      <p class="aka">Known as <span><b>Aariz</b> /</span> <span><b>Aarizxviii</b> /</span> <span><b>Aariz Games</b> /</span> <span><b>Aariz X Games</b></span></p>
+    </div>
+  </div>
+  <p class="tip wrap">Every ball is a game I put out in November or December. Throw them around.</p>
+  <span class="who" id="who" hidden></span>
+</section>
+</main>
+
+<footer>
+  <p>Aariz Siddiqui, Delhi, India</p>
+  <p>Numbers are from my Snapchat and YouTube Effect Maker dashboards on 1 January 2027.</p>
+</footer>
+
+<script src="js/matter.min.js" defer></script>
+<script src="js/lemon.js" defer></script>
+<script src="js/site.js" defer></script>
+</body>
+</html>
