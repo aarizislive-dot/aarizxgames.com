@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Steal an Egg</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="root">
+  <canvas id="c"></canvas>
+  <div id="labels"></div>
+
+  <div id="hud" class="hidden">
+    <div id="runBan"><span>RUN!!</span></div>
+    <div id="hint"></div>
+    <div id="biomeBan"></div>
+    <div id="leftBtns">
+      <button id="bShop" class="rb green"><i>🛒</i>Shop<em>!</em></button>
+      <button id="bIndex" class="rb cyan"><i>📖</i>Index</button>
+    </div>
+    <div id="rightBtns">
+      <button id="bEggs" class="sq red"><i class="eggI"></i></button>
+      <button id="bPets" class="sq orange"><i>🐾</i></button>
+      <button id="bTop" class="sq gold"><i>🏆</i></button>
+    </div>
+    <div id="stats">
+      <div class="st spd"><i class="ico">👟</i><b id="speed">10</b><em id="spdMult"></em></div>
+      <div class="st cash"><i class="ico">💵</i><b id="cash">$0</b></div>
+    </div>
+    <div id="timer"><i>🌙</i><span>in <b id="respT">1m 0s</b></span></div>
+    <div id="stole"></div>
+    <button id="drop" class="hidden"><i>🗑</i>Drop</button>
+    <div id="toast"></div>
+    <div id="result"></div>
+    <div id="vign"></div>
+
+    <div id="joyZone"></div>
+    <div id="joy"><div id="joyKnob"></div></div>
+    <button id="act" class="hidden"><span id="actIco"></span><span id="actTxt">STEAL</span></button>
+
+    <div id="train" class="hidden">
+      <div id="trainInfo"><b id="perTap">+10</b><span>speed per tap</span></div>
+      <button id="upBelt"><span>UPGRADE</span><b id="upCost">$100</b></button>
+      <button id="exitTrain">✕</button>
+    </div>
+
+    <div id="lpPanel" class="hidden">
+      <div class="lpGlow"></div>
+      <div class="lpEgg"><i></i></div>
+      <div id="lpTitle">MYTHIC EGG 🌈</div>
+      <div id="lpSub">Earns 150× cash · Lens+ bonus</div>
+      <ul class="lpList"><li><b>🌈</b>Steal Mythic eggs</li><li><b>💰</b>150× more cash</li><li><b>🐉</b>Mythic pets in your pen</li></ul>
+      <div class="lpFree">Optional · the whole game stays free</div>
+      <button id="lpGo"><span>UNLOCK</span></button>
+      <div id="lpMsg"></div>
+      <button id="lpNo">Not now</button>
+    </div>
+
+    <div id="listPanel" class="hidden">
+      <div class="shopHead"><span id="listTitle">Index</span><button id="listX">✕</button></div>
+      <div id="listBody"></div>
+    </div>
+
+    <div id="shopPanel" class="hidden">
+      <div class="shopHead"><span>TRAIL SHOP</span><button id="shopX">✕</button></div>
+      <div id="shopList"></div>
+    </div>
+  </div>
+
+  <canvas id="confetti"></canvas>
+
+  <div id="loading">
+    <div class="sky"></div>
+    <div class="hills"><i></i><i></i><i></i></div>
+    <div class="floatEggs"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="ttl">
+      <div class="t1">STEAL</div>
+      <div class="t2">AN EGG</div>
+    </div>
+    <div class="meter">
+      <div class="meterEgg">
+        <div class="yolk" id="yolk"></div>
+        <svg class="cracks" viewBox="0 0 100 130"><path id="crk1" d="M18 52 L32 60 L26 70 L40 78"/><path id="crk2" d="M84 44 L70 54 L78 64 L64 74"/><path id="crk3" d="M44 18 L52 30 L46 38 L56 48"/></svg>
+        <b id="pct">0%</b>
+      </div>
+    </div>
+    <div class="rotTip"><i class="ph"></i><span>Rotate your phone · this game plays in landscape</span></div>
+    <div class="tip" id="tip">Train on the treadmill to get faster!</div>
+    <div class="brand">Aariz Games</div>
+  </div>
+
+  <div id="menu" class="hidden">
+    <div class="ttl small">
+      <div class="t1">STEAL</div>
+      <div class="t2">AN EGG</div>
+    </div>
+    <div class="how">
+      <div><i>⚡</i><span>Train speed</span></div>
+      <div><i>🥚</i><span>Steal &amp; RUN</span></div>
+      <div><i>💰</i><span>Hatch = cash</span></div>
+    </div>
+    <button id="play">PLAY</button>
+    <div class="credits">Player: "CerberusXay, My Old Avatar" by CerberusXaysSchoolAccount (CC-BY 4.0) · "Stylized Treadmill" by drollShark (CC-BY 4.0) · 3D models: Quaternius, CreativeTrio, Exceptional_3D (CC0) · Poly by Google (CC-BY 3.0)</div>
+  </div>
+
+  <label id="hapticWrap"><input type="checkbox" id="hapticSwitch" switch></label>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
