@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rizz Race 3D</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<link rel="preload" href="./barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./kanit-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./cover.webp" as="image">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="root" data-st="load">
+  <canvas id="gl" aria-label="Rizz Race 3D, a first-person motorbike race"></canvas>
+  <div id="shadeB"></div>
+
+  <section id="menu">
+    <div class="ttl"><h1 class="logo"><span>RIZZ</span><em>RACE 3D</em></h1></div>
+    <div class="go"><button id="bGo" class="big">Race</button><button id="bPr" class="alt">Practice the hairpin</button>
+      <div class="keys"><span><kbd>W</kbd>Gas</span><span><kbd>S</kbd>Brake</span><span><kbd>A</kbd><kbd>D</kbd>Lean</span><span><kbd>Q</kbd><kbd>E</kbd>Fine lean</span></div></div>
+  </section>
+  <div id="tog"><button id="tGfx">Graphics: High</button><button id="tSnd" aria-pressed="true">Sound</button><button id="tHud" aria-pressed="true">HUD</button></div>
+
+  <div id="hud">
+    <div id="place"><b id="pos">4</b><em>of 4</em><div><i id="who">rider ahead</i><span><u id="gap">0.000</u> s</span></div></div>
+    <div id="clock"><b id="tm">0:00</b><em id="tk">.000</em></div>
+    <div id="map"><i id="rp0" style="background:#1c5cff"></i><i id="rp1" style="background:#ffc400"></i><i id="rp2" style="background:#19c98b"></i><i id="meP"></i></div>
+    <div id="nearL" class="near"></div><div id="nearR" class="near r"></div>
+    <div id="coach"></div>
+    <div id="prac">Brake between the 150 and 100 boards</div>
+  </div>
+  <div id="count"><div id="lights" data-n="0"><i></i><i></i><i></i></div><b id="num"></b><p class="k">Hold <kbd>W</kbd> to go</p><p class="t">Hold GAS to go</p></div>
+
+  <div id="pads"><div id="lean"><span id="lL"></span><span id="knob"></span><span id="lR"></span></div><button id="bBrake">Brake</button><button id="bGas">Gas</button></div>
+  <button id="bP" aria-label="Pause"></button>
+
+  <section id="over"><div><h2 id="rT"></h2><p id="rS"></p><ol id="rL"></ol><div class="row"><button id="rGo" class="big">Again</button><button id="rPr" class="alt"><span class="a">Practice the hairpin</span><span class="b">Full race</span></button></div></div></section>
+  <section id="paused"><div><h2>PAUSED</h2><div class="row"><button id="pGo" class="big">Ride on</button><button id="pRe" class="alt">Restart</button></div></div></section>
+
+
+  <div id="load">
+    <img id="cover" src="./cover.webp" alt=""><div id="road"><i></i></div><h1 class="logo"><span>RIZZ</span><em>RACE 3D</em></h1><p class="pc"><b id="pc">0</b>%</p><p id="tip"></p>
+    <div id="turnS" class="step"><div class="in">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><g class="arc"><path d="M150 46A74 74 0 0 0 50 46"/><path d="M69 47 49 47 49 27"/></g><g class="ph"><rect x="64" y="46" width="72" height="128" rx="13"/><rect class="sc" x="71" y="56" width="58" height="108" rx="5"/><path class="rd" d="M71 134 71 86 129 104 129 116Z"/><path class="ln" d="M80 110H92M100 110H109M115 110H121"/></g></svg>
+      <b>Rotate your phone</b><p>This race runs in landscape</p></div></div>
+    <div id="byS" class="step"><div class="in"><b>AARIZXVIII<i></i></b><p>presents</p></div></div>
+  </div>
+</div>
+<script src="./boot.js"></script>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
