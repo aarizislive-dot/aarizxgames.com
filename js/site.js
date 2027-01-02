@@ -2,26 +2,26 @@
 {
 const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-// Snapchat: all-time plays, My Lenses dashboard
+// Snapchat: all-time views in millions, My Lenses dashboard, 2 January 2027
 const lenses = [
-  ['My Fate Squad', 540.93, 'fate-squad'],
-  ['My Fate Play', 148.58, 'fate-play'],
-  ['FAAA! Meme', 140.55, 'faaa'],
-  ['Juice and Straws', 57.21, 'juice'],
-  ['Cut The Lemon', 33.39, 'lemon']
+  ['My Fate Squad', 541.50, 'fate-squad'],
+  ['FAAA! Meme', 151.82, 'faaa'],
+  ['My Fate Play', 148.64, 'fate-play'],
+  ['Cut The Lemon', 76.93, 'lemon'],
+  ['Juice and Straws', 68.64, 'juice']
 ];
 const snapUrl = id => `https://www.snapchat.com/lens/${id}`;
-$('lineup').innerHTML = lenses.map(([n, p, f]) => `<li style="--k:${Math.sqrt(p/lenses[0][1]).toFixed(4)}"><img class="art" src="img/snap/${f}.webp" width="720" height="720" alt=""><strong>${n}</strong><span>${Math.round(p)} million plays</span></li>`).join('');
+$('lineup').innerHTML = lenses.map(([n, p, f]) => `<li style="--k:${Math.sqrt(p/lenses[0][1]).toFixed(4)}"><img class="art" src="img/snap/${f}.webp" width="720" height="720" alt=""><strong>${n}</strong><span>${Math.floor(p)} million views</span></li>`).join('');
 
-// Gameplay reel: file, name, all-time Snapchat plays in millions (once past a million), Lens id.
+// Gameplay reel: file, name, all-time Snapchat views in millions (for the games that show a number), Lens id.
 const reel = [
-  ['juice-and-straws', 'Juice and Straws', 57, 'd8c0431894874a1ea2fc73f67266ce0a'],
-  ['cut-the-lemon', 'Cut The Lemon', 33, 'f4bdffe5045346399b6a04d28129d7e3'],
-  ['smash-all-eggs', 'Smash All Eggs', 18, '6f42975b457f46aa86fa23c5e54daed0'],
-  ['match-the-outfit', 'Match The Outfit', 15, '6665cd9fc11c493faa16e26d61ea5306'],
-  ['light-battle-ar', 'Light Battle AR', 10, '108cb9dcb1884711a88d08ae21b8cfa2'],
-  ['grab-the-sushi', 'Grab The Sushi', 4, 'dff9698461d9401885d5ca518c476a11'],
-  ['spicy-dumpling', 'Spicy Dumpling', 2, '2f6b29ec8e894cda8026f24800d7937e'],
+  ['cut-the-lemon', 'Cut The Lemon', 76, 'f4bdffe5045346399b6a04d28129d7e3'],
+  ['juice-and-straws', 'Juice and Straws', 68, 'd8c0431894874a1ea2fc73f67266ce0a'],
+  ['smash-all-eggs', 'Smash All Eggs', 22, '6f42975b457f46aa86fa23c5e54daed0'],
+  ['grab-the-sushi', 'Grab The Sushi', 21, 'dff9698461d9401885d5ca518c476a11'],
+  ['match-the-outfit', 'Match The Outfit', 17, '6665cd9fc11c493faa16e26d61ea5306'],
+  ['light-battle-ar', 'Light Battle AR', 11, '108cb9dcb1884711a88d08ae21b8cfa2'],
+  ['spicy-dumpling', 'Spicy Dumpling', 3, '2f6b29ec8e894cda8026f24800d7937e'],
   ['popcorn-pop', 'Popcorn Pop', 0, 'a1152891fe9c4df6be26b3f37fd1e53b'],
   ['bear-vs-croc', 'Grizzly Fight', 0, '710eb51886f4440d9b245c6bb38a62ab'],
   ['rubber-band-iq', 'Rubber Band IQ', 0, 'ace2115b1a94484e81c4674202b33ec6'],
@@ -37,7 +37,7 @@ const reel = [
   ['arrow-masters', 'Arrow Masters', 0, '6c38328b1b3247f2ab0ee39e10fbc44b']
 ];
 const box = $('reel');
-box.innerHTML = reel.map(([f, n, p, id]) => `<li><video src="v/${f}.mp4" poster="v/${f}.webp" muted loop playsinline preload="none" ${calm ? 'controls' : ''} aria-label="${n} gameplay"></video><p>${n}</p>${p ? `<span>${p} million plays</span>` : ''}${id ? `<a class="open" href="${snapUrl(id)}" target="_blank" rel="noopener"><img src="img/snapchat.svg" width="22" height="22" alt="">Open in Snapchat</a>` : ''}</li>`).join('');
+box.innerHTML = reel.map(([f, n, p, id]) => `<li><video src="v/${f}.mp4" poster="v/${f}.webp" muted loop playsinline preload="none" ${calm ? 'controls' : ''} aria-label="${n} gameplay"></video><p>${n}</p>${p ? `<span>${p} million views</span>` : ''}${id ? `<a class="open" href="${snapUrl(id)}" target="_blank" rel="noopener"><img src="img/snapchat.svg" width="22" height="22" alt="">Open in Snapchat</a>` : ''}</li>`).join('');
 const playing = new IntersectionObserver(es => { for (const e of es) { if (calm) continue; if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause() } }, {threshold: .35});
 document.querySelectorAll('video').forEach(v => playing.observe(v));
 if (calm) $('trailer').controls = true;
@@ -47,59 +47,59 @@ $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
 box.addEventListener('scroll', ends, {passive: true}); ends();
 box.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1) } });
 
-// YouTube: name, views, videos made, effect id. Effect Maker dashboard, 1 January 2027.
-const fx = [["Sleep Swap IQ", 403053410, 261399, "6b1d73a9-0000-25e6-a3b1-3c286d4e684e"],
-  ["Make Him Rich", 125501057, 159781, "6b1c5dc5-0000-27ca-81ab-240588800204"],
-  ["Bear vs Croc", 47261174, 32863, "6b2ae124-0000-287e-a051-2405887386dc"],
-  ["School Couple IQ", 40890176, 90875, "6b2050b0-0000-2736-9e42-240588823824"],
-  ["Juice and Straws Game", 37722491, 42835, "6b1d736b-0000-25e6-a3b1-3c286d4e684e"],
-  ["Paint The Santa", 33462033, 57605, "6b1d7317-0000-25e6-a3b1-3c286d4e684e"],
-  ["Car Swap IQ", 27398142, 34659, "6b2993ee-0000-2cbd-b45b-089e082d7520"],
-  ["Paint The Christmas Tree", 25825176, 54243, "6b1e186b-0000-280d-a865-24058881a658"],
-  ["Sushi Showdown", 20803611, 33345, "6b1c69fa-0000-2a75-8f02-240588823824"],
-  ["Pet Couple IQ", 11895950, 33335, "6b259c94-0000-29ef-b805-240588814c5c"],
-  ["Cake Swap IQ", 9455329, 6308, "6b2995a5-0000-2097-abe0-240588799e18"],
-  ["Christmas Couple IQ", 7705947, 11570, "6b205058-0000-295d-97bf-3c286d4e684e"],
-  ["Save The Eggs IQ", 7255914, 14143, "6b1f6713-0000-2598-a76c-14c14ef00bc8"],
-  ["Breakfast Couple IQ", 7249021, 11503, "6b205e8f-0000-2217-96a6-240588814c5c"],
-  ["Ball Paint IQ", 6208460, 5648, "6b1c5d7f-0000-27ca-81ab-240588800204"],
-  ["Slice The Melon", 5956102, 9420, "6b1c6e86-0000-2bc1-809a-24058876c160"],
-  ["Space Couple IQ", 5795347, 14317, "6b26af2b-0000-2cca-a7db-24058873d7d8"],
-  ["Nut Couple IQ", 4983054, 9557, "6b25a073-0000-2148-8bf7-14c14ef00bc8"],
-  ["Bird Couple IQ", 3918414, 10301, "6b259c79-0000-202f-9c67-2405887d63f0"],
-  ["Farm Couple IQ", 3841439, 7607, "6b259cca-0000-28f3-af44-240588712c5c"],
-  ["Juice Couple IQ", 3307759, 4813, "6b205074-0000-20bc-b212-14c14ef00bc8"],
-  ["Perfect Pairs Couple IQ", 2194513, 2883, "6b205061-0000-2643-9557-d4f547e82bf8"],
-  ["Robot Couple IQ", 1764352, 2866, "6b25a164-0000-203e-a64e-24058881a658"],
-  ["Baby Couple IQ", 1294059, 781, "6b2af340-0000-2848-aaca-2405887d63f0"],
-  ["Chair Swap IQ", 2354826, 2279, "6b298a52-0000-2418-9a34-2405887d63f0"],
-  ["Umbrella Swap IQ", 1170438, 1685, "6b298ec9-0000-2eb1-bbd0-3c286d4e684e"],
-  ["Phone Swap IQ", 465127, 426, "6b2ae0ff-0000-2ac3-87ab-240588814c5c"],
-  ["Blanket Swap IQ", 384481, 453, "6b2ae0a6-0000-287e-a051-2405887386dc"],
-  ["Burger Swap IQ", 302340, 369, "6b2ade21-0000-288e-ac44-089e082d7520"],
-  ["Ice Cream Swap IQ", 286335, 388, "6b298ef4-0000-2eb1-bbd0-3c286d4e684e"],
-  ["Pet Swap IQ", 281872, 579, "6b2aee4c-0000-25ec-86a8-240588799e18"],
-  ["Hammock Swap IQ", 134331, 117, "6b2b0295-0000-287e-a051-2405887386dc"],
-  ["Skateboard Swap IQ", 129840, 242, "6b2af875-0000-22a2-b102-24058881a658"],
-  ["Paint The Elf", 5133451, 10381, "6b1f66f9-0000-2598-a76c-14c14ef00bc8"],
-  ["Paint The Snowman", 2121475, 4080, "6b1c531f-0000-216d-85a9-30fd3812b08c"],
-  ["Paint The Unicorn", 1239475, 1993, "6b259ca2-0000-29ef-b805-240588814c5c"],
-  ["Paint The Penguin", 519358, 1198, "6b1e186a-0000-280d-a865-24058881a658"],
-  ["Paint The Astronaut", 479540, 869, "6b1c58f7-0000-2fd6-97dc-240588814c5c"],
-  ["Paint The Reindeer", 466785, 1022, "6b1e186c-0000-280d-a865-24058881a658"],
-  ["Paint The Polar Bear", 466632, 1041, "6b1c5dda-0000-2a8e-ae77-3c286d4ee10e"],
-  ["Paint The Gingerbread", 430554, 1033, "6b1c6a4f-0000-2a75-8f02-240588823824"],
-  ["Paint The Panda", 381094, 1116, "6b1d917a-0000-26c1-80c6-d4f547e82bf8"],
-  ["Berry Juice IQ", 2725739, 3199, "6b259e5e-0000-2bd5-b525-582429cbf594"],
-  ["Citrus Juice IQ", 474527, 389, "6b259d92-0000-202f-9c67-2405887d63f0"],
-  ["Tropical Juice IQ", 247650, 291, "6b259d93-0000-202f-9c67-2405887d63f0"],
-  ["Desi Juice IQ", 222764, 313, "6b25a35e-0000-29ef-b805-240588814c5c"],
-  ["Green Juice IQ", 167377, 328, "6b26809a-0000-2ee0-92d0-240588799e18"],
-  ["Ruby Juice IQ", 165093, 255, "6b25a1ff-0000-203e-a64e-24058881a658"],
-  ["Winter Juice IQ", 156611, 262, "6b259ecf-0000-27de-a11d-3c286d4e684e"],
-  ["Exotic Juice IQ", 155660, 329, "6b259e01-0000-2849-b2c1-30fd3812b08c"],
-  ["Orchard Juice IQ", 152607, 296, "6b25a16f-0000-29ef-b805-240588814c5c"],
-  ["Island Juice IQ", 138407, 270, "6b25a1c7-0000-203e-a64e-24058881a658"]];
+// YouTube: name, views, videos made, effect id. Effect Maker dashboard, 2 January 2027.
+const fx = [["Sleep Swap IQ", 441143710, 284477, "6b1d73a9-0000-25e6-a3b1-3c286d4e684e"],
+  ["Make Him Rich", 146353034, 185178, "6b1c5dc5-0000-27ca-81ab-240588800204"],
+  ["Bear vs Croc", 70063851, 48649, "6b2ae124-0000-287e-a051-2405887386dc"],
+  ["School Couple IQ", 42106108, 92682, "6b2050b0-0000-2736-9e42-240588823824"],
+  ["Juice and Straws Game", 41631620, 46857, "6b1d736b-0000-25e6-a3b1-3c286d4e684e"],
+  ["Paint The Santa", 35922831, 60900, "6b1d7317-0000-25e6-a3b1-3c286d4e684e"],
+  ["Car Swap IQ", 29221609, 36438, "6b2993ee-0000-2cbd-b45b-089e082d7520"],
+  ["Paint The Christmas Tree", 27184049, 57264, "6b1e186b-0000-280d-a865-24058881a658"],
+  ["Sushi Showdown", 27950244, 47381, "6b1c69fa-0000-2a75-8f02-240588823824"],
+  ["Pet Couple IQ", 12318845, 34335, "6b259c94-0000-29ef-b805-240588814c5c"],
+  ["Cake Swap IQ", 10094995, 6782, "6b2995a5-0000-2097-abe0-240588799e18"],
+  ["Christmas Couple IQ", 7800008, 11700, "6b205058-0000-295d-97bf-3c286d4e684e"],
+  ["Save The Eggs IQ", 8195592, 15341, "6b1f6713-0000-2598-a76c-14c14ef00bc8"],
+  ["Breakfast Couple IQ", 7372741, 11707, "6b205e8f-0000-2217-96a6-240588814c5c"],
+  ["Ball Paint IQ", 6487996, 5949, "6b1c5d7f-0000-27ca-81ab-240588800204"],
+  ["Slice The Melon", 6086163, 9709, "6b1c6e86-0000-2bc1-809a-24058876c160"],
+  ["Space Couple IQ", 6125164, 14757, "6b26af2b-0000-2cca-a7db-24058873d7d8"],
+  ["Nut Couple IQ", 5211781, 9841, "6b25a073-0000-2148-8bf7-14c14ef00bc8"],
+  ["Bird Couple IQ", 3987772, 10435, "6b259c79-0000-202f-9c67-2405887d63f0"],
+  ["Farm Couple IQ", 4003134, 7831, "6b259cca-0000-28f3-af44-240588712c5c"],
+  ["Juice Couple IQ", 3471580, 4951, "6b205074-0000-20bc-b212-14c14ef00bc8"],
+  ["Perfect Pairs Couple IQ", 2307270, 3073, "6b205061-0000-2643-9557-d4f547e82bf8"],
+  ["Robot Couple IQ", 1848073, 2995, "6b25a164-0000-203e-a64e-24058881a658"],
+  ["Baby Couple IQ", 1396651, 835, "6b2af340-0000-2848-aaca-2405887d63f0"],
+  ["Chair Swap IQ", 2574271, 2526, "6b298a52-0000-2418-9a34-2405887d63f0"],
+  ["Umbrella Swap IQ", 1379071, 1920, "6b298ec9-0000-2eb1-bbd0-3c286d4e684e"],
+  ["Phone Swap IQ", 515011, 487, "6b2ae0ff-0000-2ac3-87ab-240588814c5c"],
+  ["Blanket Swap IQ", 507681, 509, "6b2ae0a6-0000-287e-a051-2405887386dc"],
+  ["Burger Swap IQ", 360592, 420, "6b2ade21-0000-288e-ac44-089e082d7520"],
+  ["Ice Cream Swap IQ", 323059, 428, "6b298ef4-0000-2eb1-bbd0-3c286d4e684e"],
+  ["Pet Swap IQ", 637412, 1171, "6b2aee4c-0000-25ec-86a8-240588799e18"],
+  ["Hammock Swap IQ", 226969, 200, "6b2b0295-0000-287e-a051-2405887386dc"],
+  ["Skateboard Swap IQ", 169873, 290, "6b2af875-0000-22a2-b102-24058881a658"],
+  ["Paint The Elf", 5256467, 10610, "6b1f66f9-0000-2598-a76c-14c14ef00bc8"],
+  ["Paint The Snowman", 2179246, 4173, "6b1c531f-0000-216d-85a9-30fd3812b08c"],
+  ["Paint The Unicorn", 1270920, 2069, "6b259ca2-0000-29ef-b805-240588814c5c"],
+  ["Paint The Penguin", 551214, 1251, "6b1e186a-0000-280d-a865-24058881a658"],
+  ["Paint The Astronaut", 500120, 922, "6b1c58f7-0000-2fd6-97dc-240588814c5c"],
+  ["Paint The Reindeer", 546097, 1060, "6b1e186c-0000-280d-a865-24058881a658"],
+  ["Paint The Polar Bear", 489239, 1096, "6b1c5dda-0000-2a8e-ae77-3c286d4ee10e"],
+  ["Paint The Gingerbread", 472377, 1086, "6b1c6a4f-0000-2a75-8f02-240588823824"],
+  ["Paint The Panda", 403404, 1179, "6b1d917a-0000-26c1-80c6-d4f547e82bf8"],
+  ["Berry Juice IQ", 3155395, 3536, "6b259e5e-0000-2bd5-b525-582429cbf594"],
+  ["Citrus Juice IQ", 496801, 419, "6b259d92-0000-202f-9c67-2405887d63f0"],
+  ["Tropical Juice IQ", 335080, 342, "6b259d93-0000-202f-9c67-2405887d63f0"],
+  ["Desi Juice IQ", 256244, 345, "6b25a35e-0000-29ef-b805-240588814c5c"],
+  ["Green Juice IQ", 184859, 357, "6b26809a-0000-2ee0-92d0-240588799e18"],
+  ["Ruby Juice IQ", 180685, 288, "6b25a1ff-0000-203e-a64e-24058881a658"],
+  ["Winter Juice IQ", 167622, 286, "6b259ecf-0000-27de-a11d-3c286d4e684e"],
+  ["Exotic Juice IQ", 230023, 359, "6b259e01-0000-2849-b2c1-30fd3812b08c"],
+  ["Orchard Juice IQ", 158490, 318, "6b25a16f-0000-29ef-b805-240588814c5c"],
+  ["Island Juice IQ", 147596, 305, "6b25a1c7-0000-203e-a64e-24058881a658"]];
 const kinds = [['All', () => true, 16], ['Couple games', n => /Couple/.test(n), 12], ['Swap games', n => /Swap/.test(n), 12], ['Paint games', n => /Paint/.test(n), 12], ['Juice games', n => /Juice/.test(n) && !/Couple/.test(n), 11]];
 // Rounded down, the way YouTube does it.
 const count = n => { const [d, s] = n >= 1e6 ? [1e6, 'M'] : [1e3, 'K'], v = n/d; return n < 1e3 ? n : (v < 10 ? Math.floor(v*10)/10 : Math.floor(v)) + s };
